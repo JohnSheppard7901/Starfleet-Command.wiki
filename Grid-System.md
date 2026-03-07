@@ -1,5 +1,3 @@
-# Bootstrap Grid System
-
 Bootstrap divides every row into **12 columns**. Three building blocks always work together:
 
 ```
