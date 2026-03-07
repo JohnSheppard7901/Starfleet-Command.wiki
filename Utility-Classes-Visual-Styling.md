@@ -1,13 +1,12 @@
 # Bootstrap Utility Classes — Part 2: Visual Styling
 
-Utility classes are **single-purpose CSS classes** you apply directly in HTML — no custom CSS needed. Each class does exactly one thing:
+This second part covers everything related to the **visual appearance** of elements — colors, typography, borders, and more.
+
+*Example:*
 
 ```html
 <div class="bg-primary text-white rounded shadow">...</div>
 ```
-
-This second part covers everything related to the **visual appearance** of elements — colors, typography, borders, and more.
-
 ---
 
 ## Contents
