@@ -1,3 +1,61 @@
+## Basic Array Operations
+
+Arrays are ordered lists. Elements are accessed by index, starting at 0.
+```javascript
+const ships = ["Enterprise", "Voyager", "Defiant"];
+ships[0];  // "Enterprise"
+ships[2];  // "Defiant"
+ships.length;  // 3
+```
+
+### Adding & Removing Elements
+```javascript
+const ships = ["Enterprise", "Voyager"];
+
+ships.push("Defiant");       // adds to end   → ["Enterprise", "Voyager", "Defiant"]
+ships.pop();                 // removes last  → ["Enterprise", "Voyager"]
+ships.unshift("Titan");      // adds to start → ["Titan", "Enterprise", "Voyager"]
+ships.shift();               // removes first → ["Enterprise", "Voyager"]
+```
+
+**push/pop** are the most common — they operate on the end of the array and are efficient.  
+**shift/unshift** operate on the start — less common in practice.
+
+### splice — Add or Remove at Any Position
+
+`splice(startIndex, deleteCount, ...itemsToAdd)`
+```javascript
+const ships = ["Enterprise", "Voyager", "Defiant"];
+
+ships.splice(1, 0, "Titan");  // at index 1, delete 0, insert "Titan"
+// ["Enterprise", "Titan", "Voyager", "Defiant"]
+
+ships.splice(2, 1);           // at index 2, delete 1
+// ["Enterprise", "Titan", "Defiant"]
+```
+
+**Caveat:** `splice` mutates the original array.
+
+### slice — Copy Part of an Array
+
+`slice(startIndex, endIndex)` — endIndex is exclusive, original is not changed.
+```javascript
+const ships = ["Enterprise", "Voyager", "Defiant", "Titan"];
+
+ships.slice(1, 3);   // ["Voyager", "Defiant"]
+ships.slice(2);      // ["Defiant", "Titan"] — from index 2 to end
+```
+
+**In practice:** Pagination, taking the first N items, copying before sorting.
+```javascript
+const topThree = ships.slice(0, 3);
+```
+
+---
+
+## Higher-Order Array Methods
+
+
 ## forEach
  
 Iterates over every element. Use when you want to **do something** with each element but don't need a return value.
